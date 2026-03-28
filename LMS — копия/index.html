@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Dashboard</title>
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Unicons -->
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo-box">
+                <i class="uil uil-check-circle"></i>
+                <h2>Davomat<span>Pro</span></h2>
+            </div>
+            
+            <ul class="nav-links">
+                <li class="active">
+                    <a href="#" id="nav-dashboard">
+                        <i class="uil uil-create-dashboard"></i>
+                        <span class="link-name">Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" id="nav-students">
+                        <i class="uil uil-users-alt"></i>
+                        <span class="link-name">Talabalar</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" id="nav-attendance">
+                        <i class="uil uil-clipboard-notes"></i>
+                        <span class="link-name">Davomat</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="bottom-content">
+                <li class="mode">
+                    <div class="sun-moon">
+                        <i class="uil uil-moon icon moon"></i>
+                        <i class="uil uil-sun icon sun"></i>
+                    </div>
+                    <span class="mode-text text">Dark mode</span>
+                    <div class="toggle-switch">
+                        <span class="switch"></span>
+                    </div>
+                </li>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <nav class="top-nav">
+                <div class="sidebar-toggle">
+                    <i class="uil uil-bars" id="sidebar-toggle-btn"></i>
+                </div>
+                
+                <div class="search-box">
+                    <i class="uil uil-search"></i>
+                    <input type="text" placeholder="Qidirish..." id="global-search">
+                </div>
+
+                <div class="user-profile">
+                    <div class="current-date" id="display-date"></div>
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=0D8ABC&color=fff" alt="Profile">
+                </div>
+            </nav>
+
+            <div class="page-content">
+                
+                <!-- Dashboard View -->
+                <section id="view-dashboard" class="view-section active">
+                    <div class="overview">
+                        <div class="title">
+                            <i class="uil uil-tachometer-fast-alt"></i>
+                            <span class="text">Umumiy holat (Bugun)</span>
+                        </div>
+                        <div class="boxes">
+                            <div class="box box1">
+                                <i class="uil uil-users-alt"></i>
+                                <span class="text">Jami Talabalar</span>
+                                <span class="number" id="dash-total">0</span>
+                            </div>
+                            <div class="box box2">
+                                <i class="uil uil-check-circle"></i>
+                                <span class="text">Kelganlar</span>
+                                <span class="number" id="dash-present">0</span>
+                            </div>
+                            <div class="box box3">
+                                <i class="uil uil-times-circle"></i>
+                                <span class="text">Kelmaganlar</span>
+                                <span class="number" id="dash-absent">0</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="recent-adds mt-4">
+                        <div class="title">
+                            <i class="uil uil-clock"></i>
+                            <span class="text">So'nggi harakatlar</span>
+                        </div>
+                        <div class="glass-card">
+                            <div id="recent-activity-list" class="empty-state">Hozircha ma'lumot yo'q</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Students View -->
+                <section id="view-students" class="view-section">
+                    <div class="overview">
+                        <div class="title">
+                            <i class="uil uil-users-alt"></i>
+                            <span class="text">Talabalarni boshqarish</span>
+                        </div>
+                    </div>
+                    <div class="glass-card">
+                        <form id="add-student-form" class="flex-form">
+                            <div class="input-group">
+                                <input type="text" id="student-name" required placeholder="Talaba ism-sharifi">
+                            </div>
+                            <div class="input-group">
+                                <input type="text" id="student-group" required placeholder="Guruh raqami">
+                            </div>
+                            <button type="submit" class="btn btn-primary"><i class="uil uil-plus"></i> Qo'shish</button>
+                        </form>
+                        
+                        <div class="table-responsive mt-4">
+                            <table class="styled-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Ism-sharif</th>
+                                        <th>Guruh</th>
+                                        <th>Amallar</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="students-table-body">
+                                    <!-- Students will be injected here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Attendance View -->
+                <section id="view-attendance" class="view-section">
+                     <div class="overview">
+                        <div class="title">
+                            <i class="uil uil-clipboard-notes"></i>
+                            <span class="text">Davomat yo'qlama qilish</span>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card filter-card">
+                        <div class="filter-controls">
+                            <div class="input-group">
+                                <label>Sana:</label>
+                                <input type="date" id="attendance-date">
+                            </div>
+                            <div class="input-group">
+                                <label>Guruh:</label>
+                                <select id="attendance-group-filter">
+                                    <option value="all">Barchasi</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button id="save-attendance-btn" class="btn btn-success"><i class="uil uil-save"></i> Saqlash</button>
+                    </div>
+
+                    <div class="table-responsive mt-4 glass-card p-0">
+                        <table class="styled-table attendance-table">
+                            <thead>
+                                <tr>
+                                    <th>Talaba</th>
+                                    <th>Guruh</th>
+                                    <th>Status (Bugun)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="attendance-table-body">
+                                <!-- Attendance rows injected here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
